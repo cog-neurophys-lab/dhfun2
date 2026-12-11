@@ -1,5 +1,10 @@
 # Changelog for dhfun2
 
+## Unreleased
+
+- **Added**: Release workflow: pushing a tag `vYYYY.MM.DD` checks the versions, runs the
+  tests, packages `dhfun2.mltbx` and creates the GitHub release (see README, "Releasing").
+
 ## v2026.12.11 - 2026-12-11
 
 - **Added**: Reading and writing of TD01 trial descriptor datasets with `createtd`,
