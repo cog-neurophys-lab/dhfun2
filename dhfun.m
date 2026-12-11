@@ -1959,16 +1959,17 @@ switch FUNCTION
         %  --- DAQ-HDF all versions TD01 records -----------
         %
     case DH.CREATETD
-        error('Not implemented yet');
+        dh.createtd(varargin{:});
 
     case DH.READTD
-        error('Not implemented yet');
+        varargout = cell(1,5);
+        [varargout{:}] = dh.readtd(varargin{:});
 
     case DH.WRITETD
-        error('Not implemented yet');
+        dh.writetd(varargin{:});
 
     case DH.GETTDSIZE
-        error('Not implemented yet');
+        varargout = {dh.gettdsize(varargin{:})};
 
         %
         %  --- DAQ-HDF V2 CONT nTrodes ---------------------

@@ -13,7 +13,7 @@ dhfun2 can also read data stored in DH5 files in a format compatible with the to
 
 dhfun2 is freely available under the MIT license. The source code is available on GitHub via https://github.com/cog-neurophys-lab/dhfun2</param.description>
     <param.screenshot>${PROJECT_ROOT}\doc\logo.png</param.screenshot>
-    <param.version>2026.01.19</param.version>
+    <param.version>2026.12.11</param.version>
     <param.output>${PROJECT_ROOT}\dhfun2.mltbx</param.output>
     <param.products.name />
     <param.products.id />
