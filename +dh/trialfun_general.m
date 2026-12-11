@@ -117,6 +117,13 @@ for iTrial = 1:nTrials
   timestamp = triggerEvents(iAlignEvent(iTrial)).timestamp;
   jTrial = find(timestamp >= cfg.hdr.trialmap.StartTime & ...
       timestamp <= cfg.hdr.trialmap.EndTime);
+  if numel(jTrial) > 1
+    % Overlapping trialmap windows (a trial ending after the next one started,
+    % e.g. flagged with outcome +100 by writeTrialMap): the trigger belongs to
+    % the trial that started last before it.
+    [~, iLatest] = max(cfg.hdr.trialmap.StartTime(jTrial));
+    jTrial = jTrial(iLatest);
+  end
   if isempty(jTrial)
     warning('dhfun2:trialfun_general:NoMatchingTrialFound', ...
       'No trial with matching timestamp found in trialmap for align trigger %d', iTrial);
