@@ -54,3 +54,15 @@ This data can then directly be processed by Fieldtrip functions such as
 or [`ft_freqanalysis`](https://www.fieldtriptoolbox.org/walkthrough/#frequency-analysis). 
 See the [Fieldtrip documentation](https://www.fieldtriptoolbox.org/documentation/) for more 
 information and the [`test_fieldtrip.m`](test/test_fieldtrip.m) script for an example.
+
+Releasing
+---------
+
+1. Set the new version `YYYY.MM.DD` in [`dhfun2.prj`](dhfun2.prj) (`param.version`) and
+   [`+dh/version.m`](+dh/version.m), and add a section `## vYYYY.MM.DD - YYYY-MM-DD` to
+   [`CHANGELOG.md`](CHANGELOG.md).
+2. Merge to `master`, then tag and push: `git tag vYYYY.MM.DD && git push origin vYYYY.MM.DD`.
+
+The [release workflow](.github/workflows/release.yml) checks that the tag matches these
+versions, runs the tests, packages `dhfun2.mltbx` and creates the GitHub release with the
+changelog section as release notes and the toolbox as asset.
