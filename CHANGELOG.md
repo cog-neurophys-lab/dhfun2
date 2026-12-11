@@ -1,6 +1,6 @@
 # Changelog for dhfun2
 
-## Unreleased
+## v2026.12.11 - 2026-12-11
 
 - **Added**: Reading and writing of TD01 trial descriptor datasets with `createtd`,
   `writetd`, `readtd` and `gettdsize` (`DH.CREATETD`, `DH.WRITETD`, `DH.READTD` and
@@ -10,6 +10,7 @@
 - **Note**: `writetd` rounds double times to the nearest nanosecond, as `writeev2` does. The
   legacy dhfun truncated them, so a TD01 time and the EV02 event of the same sample could
   differ by 1 ns.
+- **Fixed**: `dh.version` returned `2023.10.20` instead of the release version.
 
 ## v2026.01.19 - 2026-01-19
 
