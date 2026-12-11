@@ -68,13 +68,8 @@ assert(opinfo{1}.Date.Year == 2010)
 %
 %  --- DAQ-HDF all versions TD01 records -----------
 %
-%% Test DH.CREATETD
-
-%% Test DH.READTD
-
-%% Test DH.WRITETD
-
-%% Test DH.GETTDSIZE
+%% Test DH.CREATETD / READTD / WRITETD / GETTDSIZE
+% see test_td.m
 
 %
 %  --- DAQ-HDF V2 CONT nTrodes ---------------------

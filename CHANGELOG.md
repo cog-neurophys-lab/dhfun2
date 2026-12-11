@@ -1,5 +1,16 @@
 # Changelog for dhfun2
 
+## Unreleased
+
+- **Added**: Reading and writing of TD01 trial descriptor datasets with `createtd`,
+  `writetd`, `readtd` and `gettdsize` (`DH.CREATETD`, `DH.WRITETD`, `DH.READTD` and
+  `DH.GETTDSIZE`), which previously raised "Not implemented yet". This lets BrainBox's
+  `mcd2daqhdf` conversion and `PPclass.trimTDR`/`writeTrialMap` run with dhfun2 (e.g. on
+  Linux, where the legacy dhfun MEX file does not load).
+- **Note**: `writetd` rounds double times to the nearest nanosecond, as `writeev2` does. The
+  legacy dhfun truncated them, so a TD01 time and the EV02 event of the same sample could
+  differ by 1 ns.
+
 ## v2026.01.19 - 2026-01-19
 
 - **Added**: Full write support for CONT blocks with `writecont` and `writecontindex` functions
