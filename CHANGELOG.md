@@ -1,7 +1,12 @@
 # Changelog for dhfun2
 
-## Unreleased
+## v2026.12.11.1 - 2026-12-11
 
+- **Fixed**: `dh.trialfun_general` failed with "Unable to perform assignment because the size
+  of the left side is 1-by-1 and the size of the right side is 2-by-1" when an align trigger
+  fell into two overlapping trialmap windows (a trial ending after the next one started).
+  The trigger is now assigned to the trial that started last before it. Reported, with a
+  first fix, by Tim Thörner.
 - **Added**: Release workflow: pushing a tag `vYYYY.MM.DD` checks the versions, runs the
   tests, packages `dhfun2.mltbx` and creates the GitHub release (see README, "Releasing").
 
