@@ -19,6 +19,8 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           ok=true
+          # MATLAB toolbox versions must be semantic versions (three parts)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::tag ${GITHUB_REF_NAME} is not vMAJOR.MINOR.PATCH (e.g. vYYYY.MM.DD)"; ok=false; }
           grep -q "<param.version>${version}</param.version>" dhfun2.prj || { echo "::error file=dhfun2.prj::version is not ${version}"; ok=false; }
           grep -q "v = \"${version}\";" +dh/version.m || { echo "::error file=+dh/version.m::dh.version is not ${version}"; ok=false; }
           grep -q "^## ${GITHUB_REF_NAME} " CHANGELOG.md || { echo "::error file=CHANGELOG.md::no section '## ${GITHUB_REF_NAME} - <date>'"; ok=false; }
