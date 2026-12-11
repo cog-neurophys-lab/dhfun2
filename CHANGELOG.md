@@ -1,6 +1,6 @@
 # Changelog for dhfun2
 
-## v2026.12.11.1 - 2026-12-11
+## v2026.12.12 - 2026-12-11
 
 - **Fixed**: `dh.trialfun_general` failed with "Unable to perform assignment because the size
   of the left side is 1-by-1 and the size of the right side is 2-by-1" when an align trigger
